@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-Content \"c:\\\\Users\\\\tabit\\\\OneDrive\\\\Desktop\\\\50_projects_50_days\\\\progress_steps\\\\script.js\")",
+      "Bash(Select-Object -Index 19)"
+    ]
+  }
+}
