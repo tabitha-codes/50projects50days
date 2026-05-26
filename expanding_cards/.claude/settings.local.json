@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(nlm --version 2>&1)",
+      "PowerShell(pip show notebooklm-mcp-cli 2>&1)",
+      "PowerShell(python --version 2>&1)",
+      "PowerShell(python -m pip --version 2>&1)",
+      "PowerShell(pipx --version 2>&1)"
+    ]
+  }
+}

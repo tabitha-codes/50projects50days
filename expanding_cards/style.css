@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Muli&display=swap');
+/*this imports the Roboto font from Google Fonts*/ 
+
+*{ /* the asterisk is the universal selector - it applies to all elements */
+    box-sizing: border-box; /*this is so that if we add any padding or border, it won't affect the overall size/width */ 
+}
+
+body {
+    font-family: 'Muli', sans-serif;
+    display: flex; /*this is so that I can center everything*/ 
+    align-items: center; /*this is so that the items are centered horizontally*/ 
+    justify-content: center; /* this is so that the items are centered vertically */ 
+    height: 100vh; /*this is so that the body takes up the full viewport height*/ 
+    overflow: hidden; /*this is so that any content that exceeds the viewport height is hidden - it's also hiding the scrollbar */ 
+    margin: 0;
+}
+
+.container{ 
+    display: flex; /*this is so that the items inside the container are displayed in a row.
+    that means any immediate children will be put into a horizontal row */
+    width: 90vw; /*this is so that the container takes up 90% of the viewport width*/
+
+}
+
+.panel {
+    background-size: cover; /*auto: 100%; - changed to cover to preserve rounded corners on large screens. this is so that the background image covers the entire panel */
+    background-position: center; /* this is so that the background image is centered */ 
+    background-repeat: no-repeat; /* this is so that the background image doesn't repeat */
+    height: 80vh; /*this is so that the panel takes up 80% of the viewport height and not all of it*/
+    border-radius: 50px; /* makes them rounded */
+    color: #fff; /* changes the text inside to white */
+    cursor: pointer; /*so that when we hover over it, the cursor changes to a pointer */
+    flex: 0.5; /**/
+    margin: 10px; /*spacing them out a bit*/
+    position: relative; /* this is so that when we get to the h3's they're absolute */
+    transition: flex 0.7s ease-in; /*this is so that when we hover over the panel, it will smoothly transition to the new size */
+}
+
+.panel h3 {
+    font-size: 24px; /*this is the font size for the h3 */
+    position: absolute; /* this is so that the h3 is positioned absolutely within the panel */
+    bottom: 20px; /* this is so that the h3 is positioned at the bottom left corner of the panel */
+    left: 20px; /*this is so that the h3 is positioned at the left of the panel */
+    margin: 0; /* this is so that there's no default margin */
+    opacity: 0; /* this is so that the h3 is initially hidden */
+}
+
+
+.panel.active{
+    flex: 5; /* this is so that when the panel is active, it takes up more space - makes it much wider*/
+}
+
+.panel.active h3{
+    opacity: 1; /* this is so that when the panel is active, the h3 becomes visible */
+    transition: opacity 0.3s ease-in 0.4s; /* this is a transition for the opacity property */
+}
+
+@media(max-width: 480px){ /*this is a media query for screens with a maximum width of 480 pixels*/
+    .container{
+        width: 100vw; /* this is so that on smaller screens, the container takes up the full viewport width */
+    }
+
+    .panel:nth-of-type(4),.panel:nth-of-type(5) {
+        display: none; /* this is so that on smaller screens, the last two panels are hidden */}
+}
+
+
+/**/
